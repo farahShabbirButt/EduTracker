@@ -116,9 +116,11 @@ export const ResultCard = forwardRef<HTMLDivElement, ResultCardProps>(
                     const mark = row.marks[s.externalId];
                     return (
                       <td key={s.externalId} className="card-total-cell">
-                        {mark && mark.obtained !== null
-                          ? `${mark.obtained} / ${mark.max}`
-                          : ''}
+                        {mark?.absent
+                          ? 'A'
+                          : mark && mark.obtained !== null
+                            ? `${mark.obtained} / ${mark.max}`
+                            : ''}
                       </td>
                     );
                   })}

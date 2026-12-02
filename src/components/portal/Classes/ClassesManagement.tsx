@@ -26,6 +26,7 @@ import type { Class, ClassFormValues } from './@types/class.d';
 import AssignToClasses from '../Subjects/Partial/AssignToClasses';
 import ClassListing from './Partials/ClassListing';
 import ClassDialog from './Partials/ClassDialog';
+import FilterBar from '../../../common/FilterBar';
 import LoadError from '../../../common/LoadError';
 import DeleteDialog from '../../../common/Dialogs/DeleteDialog/DeleteDialog';
 
@@ -152,14 +153,14 @@ export default function ClassesManagement() {
 
   return (
     <Stack spacing={2}>
-      <Stack direction="row" spacing={1.5} alignItems="center">
+      <FilterBar>
         <TextField
-          fullWidth
           size="small"
           placeholder="Search classes"
           slotProps={{ htmlInput: { 'aria-label': 'Search classes' } }}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
+          sx={{ flex: 1, minWidth: 220 }}
         />
         <Button
           variant="outlined"
@@ -177,7 +178,7 @@ export default function ClassesManagement() {
         >
           Add class
         </Button>
-      </Stack>
+      </FilterBar>
 
       {loadError && (
         <LoadError
