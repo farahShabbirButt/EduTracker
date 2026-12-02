@@ -20,7 +20,11 @@ export interface IReportCardRow {
   summary: boolean;
   // No key: the student wasn't examined in that subject. obtained null: the
   // mark isn't entered yet. Both print blank, never a substituted 0.
-  marks: Record<string, { obtained: number | null; max: number }>;
+  // absent: they missed it. obtained is 0 and counts; the card prints A.
+  marks: Record<
+    string,
+    { obtained: number | null; max: number; absent?: boolean }
+  >;
   // Entered marks only, and the max of those subjects
   total: number;
   maxTotal: number;

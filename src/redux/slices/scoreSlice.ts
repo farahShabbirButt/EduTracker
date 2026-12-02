@@ -8,6 +8,8 @@ import { SCORE_ROUTES } from '../../services/apiRoutes';
 
 export type GridCell = {
   marksObtained: number | null;
+  // Missed the subject: marksObtained is 0 and the sheet shows A
+  absent: boolean;
   // False when the student doesn't take the subject: there's no cell to fill
   editable: boolean;
   // Counts towards what's still missing
@@ -48,6 +50,8 @@ export type SaveMarksGridPayload = MarksGridQuery & {
     studentExternalId: string;
     subjectExternalId: string;
     marksObtained: number | null;
+    // Absent: send marksObtained 0 with this
+    absent?: boolean;
   }[];
 };
 

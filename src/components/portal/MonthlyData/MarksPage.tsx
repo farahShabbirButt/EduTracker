@@ -38,7 +38,7 @@ import LabeledSelect from '../../../common/Form/LabeledSelect';
 import ProgressBar from '../../../common/ProgressBar';
 import { percentOf } from '../../../common/percent';
 import { useNavigationGuard } from '../../../layout/NavigationGuard';
-import MarksTable, { cellKey, markProblem } from './MarksTable';
+import MarksTable, { cellKey, isAbsent, markProblem } from './MarksTable';
 
 const draftKey = (testId: string) => `marksDraft:${testId}`;
 
@@ -52,6 +52,7 @@ type Draft = {
 
 const sameMark = (a: string, b: string) => {
   const [x, y] = [a.trim(), b.trim()];
+  if (isAbsent(x) || isAbsent(y)) return isAbsent(x) && isAbsent(y);
   return x === y || (x !== '' && y !== '' && Number(x) === Number(y));
 };
 
@@ -163,9 +164,13 @@ export default function MarksPage() {
     const values: Record<string, string> = {};
     grid?.students.forEach((student) =>
       grid.subjects.forEach((subject) => {
-        const mark = student.cells[subject.externalId]?.marksObtained;
-        values[cellKey(student.externalId, subject.externalId)] =
-          mark === null || mark === undefined ? '' : String(mark);
+        const cell = student.cells[subject.externalId];
+        const mark = cell?.marksObtained;
+        values[cellKey(student.externalId, subject.externalId)] = cell?.absent
+          ? 'A'
+          : mark === null || mark === undefined
+            ? ''
+            : String(mark);
       })
     );
     return values;
@@ -284,11 +289,18 @@ export default function MarksPage() {
         marks: changes.map(([key, value]) => {
           const [studentExternalId, subjectExternalId] = key.split(':');
           const mark = value.trim();
-          return {
-            studentExternalId,
-            subjectExternalId,
-            marksObtained: mark === '' ? null : Number(mark),
-          };
+          return isAbsent(mark)
+            ? {
+                studentExternalId,
+                subjectExternalId,
+                marksObtained: 0,
+                absent: true,
+              }
+            : {
+                studentExternalId,
+                subjectExternalId,
+                marksObtained: mark === '' ? null : Number(mark),
+              };
         }),
       })
     );
@@ -481,7 +493,8 @@ export default function MarksPage() {
 
           <Typography variant="body2" sx={{ color: 'text.hint' }}>
             Amber cells are still empty. A mark over the subject's maximum turns
-            red and blocks saving.
+            red and blocks saving. Type A for a student who was absent: it
+            counts as 0 and the card prints A.
           </Typography>
         </>
       )}

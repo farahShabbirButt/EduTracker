@@ -16,10 +16,13 @@ import type { MarksGrid } from '../../../redux/slices/scoreSlice';
 export const cellKey = (studentId: string, subjectId: string) =>
   `${studentId}:${subjectId}`;
 
+// A typed A means absent: it counts as 0 and the card prints A
+export const isAbsent = (value: string) => value.trim().toUpperCase() === 'A';
+
 // Mirrors marks validation in the backend's studentScore.validation.ts
 export const markProblem = (value: string, max: number) => {
   const text = value.trim();
-  if (text === '') return null;
+  if (text === '' || isAbsent(text)) return null;
   if (text.startsWith('-')) return "Marks can't be negative";
   if (!/^\d+(\.\d+)?$/.test(text)) return 'Enter a number';
   const mark = Number(text);
@@ -165,7 +168,12 @@ const MarksTable = ({
                           value={value}
                           disabled={disabled}
                           onChange={(e) =>
-                            onChange(key, (e.target as HTMLInputElement).value)
+                            onChange(
+                              key,
+                              isAbsent((e.target as HTMLInputElement).value)
+                                ? 'A'
+                                : (e.target as HTMLInputElement).value
+                            )
                           }
                           onKeyDown={(e) =>
                             moveFocus(
