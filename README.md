@@ -1,99 +1,79 @@
-# 🎓 Education Tracker – Student Report Management System
+# EduTracker
 
-A **web-based student report management system** built with the **MERN stack**, designed to automate student performance tracking and generate result cards identical to traditional school reports.
+A web app for Farrukh Academy of Science. The admin enters marks for each test on one class-wide grid, and the app prints each student's result card on A4 in the school's own format. It replaces the school's Excel sheets.
 
----
+**Live:** https://farrukh-academy-edutracker.onrender.com
+**Backend repo:** https://github.com/farahShabbirButt/EduTracker-Backend
 
-## 🚀 Overview
+## What it does
 
-Education Tracker replaces manual Excel workflows with a fast, intuitive dashboard where admins can manage students, subjects, and monthly results — all in one place.
+- **Students, classes and subjects**, added one by one or imported from Excel or CSV.
+- **Tests**: monthly tests and session (term) tests, each with its own maximum marks per subject.
+- **Marks entry**: one grid for the whole class. A mark not entered stays blank and is never counted as zero. Type **A** for an absent student: it counts as 0 and prints A.
+- **Conduct**: behaviour and uniform ratings per month.
+- **Result cards**: monthly cards and session cards (with the earlier tests added up into one row), position in class, grade from the school's grade bands. Print one or the whole class.
+- **Dashboard**: what is still missing for the month.
+- Works on a laptop and a phone, in light and dark.
 
-It automatically calculates totals, percentages, and grades, and exports reports as **professionally formatted PDFs** for print or sharing.
+One admin signs in. There are no teacher, student or parent accounts.
 
----
+## Tech
 
-## ✨ Features
+Vite, React 19, TypeScript, MUI 7, Redux Toolkit (thunks, no React Query), React Router 7, react-hook-form with Zod, react-to-print.
 
-* 👩‍🎓 **Student Management** – Add, edit, and manage student details
-* 📚 **Subject Management** – Define compulsory/elective subjects & grading criteria
-* 🗓️ **Monthly Marks Entry** – Enter and validate marks with auto-calculations
-* 📄 **Report Generation** – Create PDF result cards with institutional branding
-* ⚙️ **Admin Dashboard** – Quick stats, filters, and easy navigation
+## Run it locally
 
----
-
-## 🧠 Tech Stack
-
-| Category           | Technology            |
-| ------------------ | --------------------- |
-| **Frontend**       | React.js, TailwindCSS |
-| **Backend**        | Node.js, Express.js   |
-| **Database**       | MongoDB               |
-| **PDF Generation** | jsPDF / pdf-lib       |
-| **Authentication** | JWT (JSON Web Tokens) |
-
----
-
-## 🧾 Sample Output
-
-📘 **Monthly Assessment Report**
-Displays student details, subject-wise marks, total percentage, and overall grade — matching the exact school format.
-
-> 🖼️ *View the full sample report here:*
-> [📄 Result Card (PDF)](https://drive.google.com/file/d/13-6z6M5fflve9kVYXWq343jx50EWJVg9/view?usp=drive_link)
-
----
-
-## 🧭 User Flow
-
-**Login → Dashboard → Add Subjects → Add Students → Enter Monthly Marks → Generate PDF Report**
-
-You can explore the full workflow here:
-📘 [Complete User Flow (PDF)](https://docs.google.com/document/d/1TwctTkTLVmtRS18hxbfoav5VZPoxOlqs_id2U29TsOQ/edit?usp=sharing)
-
----
-
-## ⚡ Quick Stats
-
-* ⏱ Reduces report generation time from **hours to minutes**
-* 🧮 Eliminates manual calculation errors
-* 📊 Maintains accurate historical performance records
-
----
-
-## 🧩 Future Enhancements
-
-* 📱 Student/Parent portal for viewing reports online
-* 📧 Auto email report distribution
-* 📈 Class performance analytics
-* 👥 Multi-role access for staff
-
----
-
-## 💻 Setup Instructions
+You need Node 22 and the backend running (see the backend repo's README).
 
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/education-tracker.git
-
-# Navigate to project folder
-cd education-tracker
-
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
+cp .env.example .env      # VITE_API_BASE_URL=http://localhost:5000/edu-tracker/api/v1
+npm ci
+npm run dev               # http://localhost:5173
 ```
 
----
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Type-check and build to `dist/` |
+| `npm run preview` | Serve the production build |
+| `npm run lint` | ESLint (it also checks Prettier formatting) |
+| `npm run lint:fix` / `npm run format` | Fix what it can |
 
-## 👩‍💻 Author
+There are no automated tests. Changes are checked by hand and in a browser.
 
-**Farah Shabbir Butt**
-Frontend Developer | MERN Stack Learner
-🌐 [GitHub Profile](https://github.com/farahshabbir)
+If `VITE_API_BASE_URL` is not set, the app calls `/edu-tracker/api/v1` on its own address. That is how the live site works, because the backend serves this app.
 
----
+## Code layout
 
-### ⭐ If you like this project, consider giving it a star on GitHub!
+- `src/components/auth/`: sign-in, forgot and reset password.
+- `src/components/portal/<Feature>/`: one folder per screen (Students, Subjects, Classes, MonthlyData, Reports, Settings, Profile), with `Partials/` and `@types/`.
+- `src/redux/slices/`: server state, one slice per resource.
+- `src/services/`: the API client and the route list.
+- `src/validation/`: Zod form schemas that mirror the backend's rules.
+- `src/theme/`: every colour, font and corner value (`tokens.ts`); screens use the theme, never hex values.
+- `src/common/`: shared pieces (dialogs, form fields, import panel, avatars).
+
+The rules the code follows are in `CLAUDE.md`.
+
+## Documentation
+
+The full set is in `eduTrackerDocs/`, next to this repo on the owner's computer:
+
+- **Handover guide**: for the school's admin and teachers.
+- **Architecture and operations**: how it is deployed, backups, what to do when something breaks.
+- **API reference** and **Privacy and data**.
+- **Design brief** and the approved **Studio** mockup.
+
+The planning-time PDFs (user flow, project document, sample result card) are kept there for reference. Where they disagree with the app, the Design Brief says which is right.
+
+## Deploying
+
+The live site is built by the backend's Render service: its build fetches this repo's `main` branch. Merging here changes nothing live until the backend deploys or **Manual Deploy** is pressed in Render.
+
+## Author
+
+Farah Shabbir Butt
+
+## License
+
+None yet. Until one is added, the code is all rights reserved.
