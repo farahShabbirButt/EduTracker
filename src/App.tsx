@@ -23,6 +23,7 @@ import SchoolDetails from './components/portal/Settings/SchoolDetails';
 import ClassesManagement from './components/portal/Classes/ClassesManagement';
 import type { AppDispatch, RootState } from './redux/store';
 import { fetchMe } from './redux/slices/authSlice';
+import { fetchConfig } from './redux/slices/configSlice';
 
 function App() {
   const dispatch = useDispatch<AppDispatch>();
@@ -32,6 +33,7 @@ function App() {
   // so asking the server is the only way to know whether we have a session.
   useEffect(() => {
     dispatch(fetchMe());
+    dispatch(fetchConfig());
   }, [dispatch]);
 
   // Blocking here prevents a login-screen flash for an already-authenticated user
