@@ -9,7 +9,7 @@ export type AppInfoConfig = {
 export const appInfo: AppInfoConfig = {
   appName: 'EduTracker',
   tagline: 'Track • Test • Report.',
-  centerName: 'Farrukh Academy of Science',
+  centerName: 'Your School',
   supportEmail: '',
   logoUrl: '',
 };
