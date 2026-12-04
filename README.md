@@ -1,9 +1,19 @@
 # EduTracker
 
-A web app for Farrukh Academy of Science. The admin enters marks for each test on one class-wide grid, and the app prints each student's result card on A4 in the school's own format. It replaces the school's Excel sheets.
+A result-card system for schools. A teacher or admin enters a whole class's marks on one grid, and EduTracker prints each student's result card on A4 in the school's own format, with totals, grade and position in class. It replaces the Excel sheets a school was keeping by hand. I built it for a real school.
 
-**Live:** https://farrukh-academy-edutracker.onrender.com
+**Try it:** https://edutracker-demo.onrender.com
+Click **Fill in** on the sign-in page, then **Sign in**. The demo uses made-up students and a made-up school, and it resets to the sample data every few hours. The first load can take about 40 seconds because the free host sleeps when idle.
+
 **Backend repo:** https://github.com/farahShabbirButt/EduTracker-Backend
+
+## What I decided and why
+
+- **One class-wide marks grid.** Teachers enter a test for the whole class on one screen. A mark not entered stays blank and is never counted as zero, so a half-finished test can't produce a wrong card. Typing **A** marks a student absent: it counts as 0 and the card prints A.
+- **Result cards built from the rules, not stored.** The server works out each card when asked: totals, percentage, grade bands, position in class, and a "session" card that adds earlier tests into one row. Nothing derived is saved, so a corrected mark corrects every card.
+- **Soft deletes and guards.** Deleting hides data rather than erasing it, and anything that holds marks can't be deleted by mistake.
+- **Works on a phone.** Every screen was checked at phone size, including sign-in and the marks grid.
+- **Free hosting, one address.** One Render service serves the API and this app, so the login cookie is first-party. The database is on Neon and reset emails go through Brevo. A separate demo copy with made-up data runs the same code.
 
 ## What it does
 
