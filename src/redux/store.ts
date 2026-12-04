@@ -24,10 +24,12 @@ import conductReducer from './slices/conductSlice';
 import dashboardReducer, { fetchDashboard } from './slices/dashboardSlice';
 import reportReducer from './slices/reportSlice';
 import instituteReducer, { fetchInstitute } from './slices/instituteSlice';
+import configReducer from './slices/configSlice';
 
 // Combine reducers
 const rootReducer = combineReducers({
   auth: authReducer,
+  config: configReducer,
   students: studentReducer,
   classes: classReducer,
   subjects: subjectReducer,

@@ -70,3 +70,5 @@ export const AUTH_ROUTES = {
   CHANGE_PASSWORD: '/auth/password',
   RESET_PASSWORD: '/auth/reset-password',
 };
+
+export const CONFIG_ROUTES = { GET: '/config' };

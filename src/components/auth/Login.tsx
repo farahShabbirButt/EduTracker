@@ -21,6 +21,9 @@ export default function LoginForm() {
 
   const dispatch = useDispatch<AppDispatch>();
   const { signingIn, error } = useSelector((state: RootState) => state.auth);
+  const { demoMode, demoLogin } = useSelector(
+    (state: RootState) => state.config.config
+  );
 
   // Clear a stale error when the screen mounts, so a previous failure does not
   // greet the user on their next visit.
@@ -57,6 +60,24 @@ export default function LoginForm() {
           </Typography>
         </Box>
 
+        {demoMode && demoLogin && (
+          <Alert
+            severity="info"
+            action={
+              <Button
+                color="inherit"
+                size="small"
+                onClick={() => setValues(demoLogin)}
+              >
+                Fill in
+              </Button>
+            }
+          >
+            This is a demo with sample data. Sign in with {demoLogin.email} and
+            the password {demoLogin.password}.
+          </Alert>
+        )}
+
         {error && <Alert severity="error">{error}</Alert>}
 
         <TextField
@@ -86,14 +107,16 @@ export default function LoginForm() {
           alignItems="center"
         >
           <Box />
-          <Link
-            component={RouterLink}
-            to={routes.auth.forgetPassword}
-            underline="hover"
-            color="primary.main"
-          >
-            Forgot password?
-          </Link>
+          {!demoMode && (
+            <Link
+              component={RouterLink}
+              to={routes.auth.forgetPassword}
+              underline="hover"
+              color="primary.main"
+            >
+              Forgot password?
+            </Link>
+          )}
         </Stack>
 
         <Button
