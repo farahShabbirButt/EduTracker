@@ -7,6 +7,17 @@ Click **Fill in** on the sign-in page, then **Sign in**. The demo uses made-up s
 
 **Backend repo:** https://github.com/farahShabbirButt/EduTracker-Backend
 
+## Screenshots
+
+![Dashboard](screenshots/01-dashboard.png)
+![Marks entry grid](screenshots/02-marks-entry.png)
+![Session result card](screenshots/03-session-result-card.png)
+![Students](screenshots/04-students.png)
+
+**On a phone**
+
+<img src="screenshots/05-phone-dashboard.png" width="260"> <img src="screenshots/06-phone-marks.png" width="260">
+
 ## What I decided and why
 
 - **One class-wide marks grid.** Teachers enter a test for the whole class on one screen. A mark not entered stays blank and is never counted as zero, so a half-finished test can't produce a wrong card. Typing **A** marks a student absent: it counts as 0 and the card prints A.
